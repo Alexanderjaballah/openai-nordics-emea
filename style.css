@@ -79,12 +79,19 @@ html{scroll-behavior:auto}.story-section{padding:55px 0 48px;border-top:1px soli
 }
 .bridge-label::before { border-left: 2px solid #96ad85; border-radius: 16px 0 0; }
 .bridge-label::after { border-right: 2px solid #96ad85; border-radius: 0 16px 0 0; }
-.bridge-banks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 22px 0 28px; }
-.bridge-banks article { padding: 0 28px; }
-.bridge-banks article + article { border-inline-start: 1px solid var(--line); }
+.nordic-roster {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 24px 28px;
+  list-style: none;
+}
+.nordic-roster li { font-size: 15px; line-height: 1.35; }
+.nordic-roster strong { display: block; margin-bottom: 5px; font: 40px/1 Georgia, serif; color: var(--green2); }
+.deck-talent .nordic-roster li { font-size: 20px; }
 .talent-bridge h3 { margin: 0 0 8px; font-size: 21px; font-weight: 500; line-height: 1.25; }
 .talent-bridge p { margin: 0; font-size: 14px; line-height: 1.65; }
-.bridge-banks p { color: var(--muted); }
 .bridge-network { padding: 22px 28px; background: var(--green); color: white; }
 .bridge-network .bridge-regions { margin-top: 11px; color: var(--lime); font-weight: 500; }
 .bridge-takeaway, .lighthouse-close {
@@ -106,9 +113,8 @@ html{scroll-behavior:auto}.story-section{padding:55px 0 48px;border-top:1px soli
 .deck-mandate .mandate-list p { font-size: 18px; line-height: 1.5; }
 .deck-mandate .lighthouse-close { max-width: none; }
 @media screen and (max-width: 700px) {
-  .workspace .bridge-banks { grid-template-columns: 1fr; gap: 22px; }
-  .workspace .bridge-banks article + article { border: 0; }
-  .workspace .bridge-banks article, .workspace .bridge-network { padding-inline: 20px; }
+  .workspace .nordic-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 20px; }
+  .workspace .bridge-network { padding-inline: 20px; }
 }
 @media print {
   .talent-bridge, .lighthouse-close { break-inside: avoid; }

@@ -31,7 +31,7 @@ function buildSlides(){
  }
  slides.push(
   {group:'wins',title:'Additional champion & buyer connections',class:'deck-accounts',html:titleMarkup('05 / CONNECTION-ONLY ACCOUNTS','Six more routes <em>to open.</em>','These accounts are not counted as prior business. Lighthouse icons mark proposed priorities.')+accountScorecard(orderedAccounts('connection'),{links:false})+'<p class="fine">Account access is self-reported. Counts do not imply current buying intent. Hafslund is also included in the 34-account totals; its relationship status remains to confirm.</p>'},
-  {group:'execution',title:'The talent advantage',class:'deck-talent',html:chapter('execution',['.commercial-scorecard'])},
+  {group:'execution',title:'The Nordic team I can call today',class:'deck-talent',html:chapter('execution',['.commercial-scorecard'])},
   {group:'execution',title:'Commercial assumptions — the first 90 days',class:'deck-execution',html:chapter('commercial-scorecard')},
   {group:'asks',title:'From trust to market leadership',class:'deck-mandate',html:chapter('asks')}
  );
