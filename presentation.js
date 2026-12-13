@@ -23,7 +23,7 @@ function buildSlides(){
   {group:'overview',title:'The $12B market opportunity',class:'deck-market',html:titleMarkup('01 / MARKET OPPORTUNITY','Early adoption. <em>Global enterprise potential.</em>')+part('.opportunity-grid')+'<p class="fine">Full-adoption planning scenario, not a published market measurement. Worker eligibility, group counts and spend are assumptions; source links support market readiness. The lower-spend case is $5.66B.</p>'},
   {group:'pains',title:'Trust and the cost of delay',class:'deck-risks',html:chapter('pains')},
   {group:'capabilities',title:'Five required capabilities',class:'deck-capabilities',html:chapter('capabilities')},
-  {group:'leadership',title:'Alexander — build and sell',class:'deck-leadership',html:chapter('leadership',['.leader-network'])},
+  {group:'leadership',title:'Alexander — build and sell',class:'deck-leadership',html:chapter('leadership')},
   {group:'wins',title:'Customer wins & relationship access',class:'deck-wins-summary',html:titleMarkup('05 / CUSTOMER WINS & TRUSTED ACCESS','Business won. <em>Relationships built.</em>','27 prior-business accounts, six connection-only accounts and one relationship to confirm. Access totals cover all 34 names.')+part('#wins .wins-metrics')+part('#wins .scorecard-legend')+'<div class="deck-account-intro"><h3>Every account. A clear first opportunity.</h3><p>The next slides list each customer’s logo, modeled annual TAM and first workflow to qualify. Relationship access is consolidated in the scorecard above.</p><p>Seven prior-business accounts and two connection-only accounts are proposed lighthouses. Lighthouse status is a pursuit priority, not a customer commitment.</p></div><p class="fine">TAM is full-adoption annual spend across global operations, not historic bookings or current pipeline. Contacts may hold both roles; do not add champion and EB totals as unique people.</p>'},
  ];
  for(let start=0;start<won.length;start+=7){
@@ -31,9 +31,9 @@ function buildSlides(){
  }
  slides.push(
   {group:'wins',title:'Additional champion & buyer connections',class:'deck-accounts',html:titleMarkup('05 / CONNECTION-ONLY ACCOUNTS','Six more routes <em>to open.</em>','These accounts are not counted as prior business. Lighthouse icons mark proposed priorities.')+accountScorecard(orderedAccounts('connection'),{links:false})+'<p class="fine">Account access is self-reported. Counts do not imply current buying intent. Hafslund is also included in the 34-account totals; its relationship status remains to confirm.</p>'},
-  {group:'execution',title:'Execution, hiring milestones & ARR',class:'deck-execution',html:chapter('execution',['.execution-hiring','.fine'])+'<p class="fine">Proposed cumulative targets. ARR is incremental recurring revenue, excluding existing business and one-off fees. Timing depends on hiring, buying cycles and adoption. Managers are first-line sales managers.</p>'},
-  {group:'execution',title:'Build the Nordic team — my hiring plan',class:'deck-hiring',html:chapter('hiring',['.brief-detail'])},
-  {group:'asks',title:'The mandate & next steps',class:'deck-mandate',html:chapter('asks',['.brief-detail'])}
+  {group:'execution',title:'The talent advantage',class:'deck-talent',html:chapter('execution',['.commercial-scorecard'])},
+  {group:'execution',title:'Commercial assumptions — the first 90 days',class:'deck-execution',html:chapter('commercial-scorecard')},
+  {group:'asks',title:'From trust to market leadership',class:'deck-mandate',html:chapter('asks')}
  );
  stage.innerHTML=slides.map((slide,i)=>`<section class="deck-slide ${slide.class}" data-slide="${i}" aria-label="Slide ${i+1}: ${slide.title}" hidden><div class="deck-slide-body">${slide.html}</div><div class="deck-slide-footer"><span>Alexander Jaballah · Nordic growth plan</span><span>OPENAI / NORDICS <b>${String(i+1).padStart(2,'0')}</b></span></div></section>`).join('');
  $('#deck-jump').innerHTML=slides.map((s,i)=>`<option value="${i}">${i+1}. ${s.title}</option>`).join('');

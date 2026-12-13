@@ -1,24 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {calculate,presets} from './model.js';
-import {roles,capacity,costs,headcount,isNordicPriority} from './plan.js';
+import {capacity,costs,isNordicPriority} from './plan.js';
 import {network,accountPotential,portfolioPotential} from './network.js';
 const close=(a,b)=>assert.ok(Math.abs(a-b)<.01,`${a} != ${b}`);
 
-test('Nordic organisation respects manager and SE spans through all hiring waves',()=>{
-  const byId=Object.fromEntries(roles.map(r=>[r.id,r]));
-  assert.equal(byId.second.months[5],1);
-  assert.equal(byId.first.months[5],3);
-  assert.equal(byId.ae.months[5],21);
-  assert.equal(byId.se.months[5],8);
-  for(let i=0;i<6;i++){
-    assert.ok(byId.ae.months[i]<=7*byId.first.months[i]);
-    assert.ok(byId.se.months[i]<=8);
-  }
-  assert.deepEqual([1,2,3,6].map(headcount),[12,23,35,50]);
-  assert.equal(21/8,2.625);
+test('aggregate capacity preserves the original monthly financial assumptions',()=>{
+  const monthly=[1,3,6.5,10.75,14.5,17.75,19.5,20.5,21,21,21,21];
+  let total=0;
+  monthly.forEach((value,i)=>{
+    total+=value;
+    close(capacity({throughMonth:i+1}).productiveMonths,total);
+  });
 });
-test('monthly hiring cost reconciles to the Nordic resource envelope',()=>{
+test('aggregate costs reconcile to the illustrative investment scenario',()=>{
   const r=costs();close(r.annualPeople,10880000);close(r.yearOnePeople,9231666.666666667);
   close(r.yearOneTotal,10731666.666666667);close(r.yearOneTotal-r.yearOnePeople,1500000);
 });

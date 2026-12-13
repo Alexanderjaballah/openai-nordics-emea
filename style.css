@@ -52,3 +52,74 @@ html{scroll-behavior:auto}.story-section{padding:55px 0 48px;border-top:1px soli
 
 /* Discreet, direct sources on the talent-risk slide. */
 .career-sources{font-size:10px;line-height:1.6;color:#687363;margin:7px 0 0}.career-sources a{color:inherit;text-underline-offset:2px;white-space:nowrap}.career-sources a:hover{color:var(--ink)}.deck-risks p.fine{margin-top:10px}.deck-risks .career-sources{font-size:10px;line-height:1.5;margin:5px 0 0}
+
+/* The bridge joins two kinds of experience above one shared network. */
+.talent-bridge {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+}
+.bridge-label {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 24px 28px 0;
+  color: var(--green2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.bridge-label::before, .bridge-label::after {
+  content: "";
+  flex: 1;
+  height: 12px;
+  border-top: 2px solid #96ad85;
+}
+.bridge-label::before { border-left: 2px solid #96ad85; border-radius: 16px 0 0; }
+.bridge-label::after { border-right: 2px solid #96ad85; border-radius: 0 16px 0 0; }
+.bridge-banks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 22px 0 28px; }
+.bridge-banks article { padding: 0 28px; }
+.bridge-banks article + article { border-inline-start: 1px solid var(--line); }
+.talent-bridge h3 { margin: 0 0 8px; font-size: 21px; font-weight: 500; line-height: 1.25; }
+.talent-bridge p { margin: 0; font-size: 14px; line-height: 1.65; }
+.bridge-banks p { color: var(--muted); }
+.bridge-network { padding: 22px 28px; background: var(--green); color: white; }
+.bridge-network .bridge-regions { margin-top: 11px; color: var(--lime); font-weight: 500; }
+.bridge-takeaway, .lighthouse-close {
+  padding-left: 20px;
+  border-left: 3px solid #9bae84;
+  margin: 24px 0 0;
+  max-width: 76ch;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.lighthouse-close { font-size: 22px; }
+.lighthouse-close em { color: var(--green2); font-family: Georgia, serif; }
+.commercial-scorecard { margin-top: 46px; border-top: 1px solid var(--line); padding-top: 34px; }
+.deck-talent .talent-bridge h3 { font-size: 27px; }
+.deck-talent .talent-bridge p, .deck-talent .bridge-takeaway { font-size: 20px; }
+.deck-talent .bridge-takeaway { max-width: none; }
+.deck-mandate .mandate-list article { padding: 16px 0; }
+.deck-mandate .mandate-list h3 { font-size: 25px; margin-bottom: 5px; }
+.deck-mandate .mandate-list p { font-size: 18px; line-height: 1.5; }
+.deck-mandate .lighthouse-close { max-width: none; }
+@media screen and (max-width: 700px) {
+  .workspace .bridge-banks { grid-template-columns: 1fr; gap: 22px; }
+  .workspace .bridge-banks article + article { border: 0; }
+  .workspace .bridge-banks article, .workspace .bridge-network { padding-inline: 20px; }
+}
+@media print {
+  .talent-bridge, .lighthouse-close { break-inside: avoid; }
+  .bridge-network { background: white; color: var(--ink); border-top: 1px solid var(--line); }
+  .bridge-network .bridge-regions { color: var(--green2); }
+  .commercial-scorecard { break-before: page; margin: 0; padding: 0; border: 0; }
+}
+
+.deck-leadership .leader-scorecard article { padding: 13px 22px; }
+.deck-leadership .leader-scorecard h3 { font-size: 21px; margin-bottom: 4px; }
+.deck-leadership .leader-scorecard p { font-size: 16px; line-height: 1.45; }
+.deck-leadership .leader-network { padding: 14px 0 0; }
+.deck-leadership .leader-network strong { font-size: 24px; }
+.deck-leadership .leader-network p { font-size: 15px; }
